@@ -21,3 +21,7 @@ The produced artefacts can be downloaded from the release page:
 ```sh
 https://github.com/TrustedComputingGroup/concise-evidence/releases/download/cddl-v1.0rev0.54
 ```
+
+## License
+
+This project is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
