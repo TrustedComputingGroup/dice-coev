@@ -37,12 +37,25 @@ measurements-format = [
 ]
 coap-content-format = uint .le 65535
 
-signed-cwt = #6.18(COSE-Sign1-concise-evidence)
+signed-cwt = #6.18(COSE-Sign1-concise-evidence) / #6.98(COSE-Sign-concise-evidence)
 
 COSE-Sign1-concise-evidence = [
   protected: bstr .cbor protected-ce-header-map
   unprotected: unprotected-ce-header-map
   payload: bstr .cbor cwt-eat
+  signature: bstr
+]
+
+COSE-Sign-concise-evidence = [
+  protected: bstr .size 0 / bstr .cbor protected-ce-header-map
+  unprotected: unprotected-ce-header-map
+  payload: bstr .cbor cwt-eat
+  signatures: [+ signature-structure]
+]
+
+signature-structure = [
+  protected: bstr .size 0 / bstr .cbor protected-ce-header-map
+  unprotected: unprotected-ce-header-map
   signature: bstr
 ]
 
